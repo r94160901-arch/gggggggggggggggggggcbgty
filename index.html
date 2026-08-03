@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Luxury Taxi · Book in Seconds</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0b0b;
+      color: #fff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* palette: black, yellow (#f5b81b), white */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ----- glassmorphism base ----- */
+    .glass {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    .glass-card {
+      background: rgba(20, 20, 20, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem;
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -8px rgba(245, 184, 27, 0.2);
+      border-color: #f5b81b;
+    }
+
+    /* ----- buttons & accents ----- */
+    .btn-gold {
+      background: #f5b81b;
+      color: #0b0b0b;
+      font-weight: 700;
+      padding: 0.9rem 2.4rem;
+      border: none;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 20px rgba(245, 184, 27, 0.25);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-gold i {
+      font-size: 1.2rem;
+    }
+
+    .btn-gold:hover {
+      background: #ffce4a;
+      transform: scale(1.02);
+      box-shadow: 0 12px 28px rgba(245, 184, 27, 0.5);
+    }
+
+    .btn-outline-gold {
+      background: transparent;
+      border: 2px solid #f5b81b;
+      color: #f5b81b;
+      font-weight: 600;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-outline-gold:hover {
+      background: #f5b81b;
+      color: #0b0b0b;
+    }
+
+    /* ----- hero (full-screen) ----- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBkPSJNMzAgMTBhMTAgMTAgMCAwIDEtMTAgMTBBMTAgMTAgMCAwIDEgMTAgMTBhMTAgMTAgMCAwIDEgMjAgMHoiIGZpbGw9IiNmNWI4MWIiIG9wYWNpdHk9IjAuMDYiLz48L3N2Zz4=') repeat, 
+      linear-gradient(145deg, #0c0c0c 0%, #1a1a1a 100%);
+      background-blend-mode: overlay;
+      padding: 2rem 0;
+    }
+
+    /* hero background image (luxury taxi) – abstract + gradient overlay */
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBkPSJNMzAgMTBhMTAgMTAgMCAwIDEtMTAgMTBBMTAgMTAgMCAwIDEgMTAgMTBhMTAgMTAgMCAwIDEgMjAgMHoiIGZpbGw9IiNmNWI4MWIiIG9wYWNpdHk9IjAuMDYiLz48L3N2Zz4=') repeat,
+      radial-gradient(circle at 20% 30%, #2a2a2a 0%, #000000 90%);
+      background-blend-mode: overlay;
+      opacity: 0.5;
+      z-index: 0;
+    }
+
+    /* luxury taxi image (stylized) — using font & emoji as design element */
+    .hero-luxury-icon {
+      font-size: 8rem;
+      filter: drop-shadow(0 10px 20px rgba(245, 184, 27, 0.25));
+      opacity: 0.12;
+      position: absolute;
+      right: 5%;
+      bottom: 10%;
+      transform: rotate(-6deg);
+      z-index: 0;
+      color: #f5b81b;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-text h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-text h1 span {
+      color: #f5b81b;
+      background: linear-gradient(135deg, #f5b81b, #f7d44a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      opacity: 0.7;
+      max-width: 400px;
+      margin-top: 0.3rem;
+    }
+
+    /* booking form glass */
+    .booking-form {
+      padding: 2rem 2rem 2.2rem;
+    }
+
+    .booking-form h3 {
+      font-weight: 600;
+      font-size: 1.4rem;
+      letter-spacing: -0.3px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .booking-form h3 i {
+      color: #f5b81b;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .form-group label i {
+      color: #f5b81b;
+      font-size: 0.7rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 40px;
+      padding: 0.8rem 1.2rem;
+      font-size: 0.95rem;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+      outline: none;
+      width: 100%;
+      backdrop-filter: blur(4px);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #f5b81b;
+      box-shadow: 0 0 0 3px rgba(245, 184, 27, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+      font-weight: 300;
+    }
+
+    .form-group select option {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .cta-btn-wrap {
+      grid-column: 1 / -1;
+      margin-top: 0.5rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* fleet section */
+    .section-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title span {
+      color: #f5b81b;
+    }
+
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .fleet-item {
+      text-align: center;
+      padding: 1.6rem 0.5rem;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(6px);
+      border-radius: 2.5rem;
+      border: 1px solid rgba(255, 215, 0, 0.08);
+      transition: 0.2s;
+    }
+
+    .fleet-item i {
+      font-size: 2.8rem;
+      color: #f5b81b;
+      margin-bottom: 0.6rem;
+    }
+
+    .fleet-item h4 {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .fleet-item p {
+      opacity: 0.5;
+      font-size: 0.8rem;
+    }
+
+    .fleet-item:hover {
+      border-color: #f5b81b;
+      background: rgba(245, 184, 27, 0.05);
+      transform: scale(1.02);
+    }
+
+    /* why choose us */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0 1rem;
+    }
+
+    .why-card {
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(6px);
+      border-radius: 2.5rem;
+      border: 1px solid rgba(255, 215, 0, 0.06);
+    }
+
+    .why-card i {
+      font-size: 2.6rem;
+      color: #f5b81b;
+      margin-bottom: 0.5rem;
+    }
+
+    .why-card h4 {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .why-card p {
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+
+    /* responsiveness */
+    @media (max-width: 1024px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .hero-text h1 {
+        font-size: 3rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-text h1 {
+        font-size: 2.4rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full-width {
+        grid-column: 1;
+      }
+      .cta-btn-wrap {
+        justify-content: stretch;
+      }
+      .cta-btn-wrap .btn-gold {
+        width: 100%;
+        justify-content: center;
+      }
+      .booking-form {
+        padding: 1.5rem;
+      }
+      .fleet-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .why-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-luxury-icon {
+        font-size: 5rem;
+        bottom: 5%;
+        right: 2%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+      .fleet-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+      }
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* spacing sections */
+    section {
+      padding: 4rem 0;
+    }
+
+    .bg-black-light {
+      background: #0f0f0f;
+    }
+
+    .border-gold-subtle {
+      border-top: 1px solid rgba(245, 184, 27, 0.08);
+    }
+
+    /* creative extra */
+    .creative-tag {
+      display: inline-block;
+      background: rgba(245, 184, 27, 0.08);
+      border-radius: 60px;
+      padding: 0.3rem 1.2rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #f5b81b;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .divider-gold {
+      width: 60px;
+      height: 3px;
+      background: #f5b81b;
+      border-radius: 10px;
+      margin: 0.5rem 0 1.5rem;
+    }
+
+    /* small polish */
+    .text-gold {
+      color: #f5b81b;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-img"></div>
+  <div class="hero-luxury-icon">
+    <i class="fas fa-car-side"></i>
+  </div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <div class="creative-tag"><i class="fas fa-star" style="margin-right: 6px;"></i> premium fleet</div>
+      <h1>Book Your Ride <br /><span>in Seconds</span></h1>
+      <p>Experience luxury travel with professional chauffeurs &amp; GPS tracking.</p>
+      <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="#booking" class="btn-gold"><i class="fas fa-taxi"></i> Book Now</a>
+        <a href="#fleet" class="btn-outline-gold">Explore fleet</a>
+      </div>
+    </div>
+
+    <!-- online booking form (glass) -->
+    <div class="booking-form glass" id="booking">
+      <h3><i class="fas fa-pen-alt"></i> Quick booking</h3>
+      <form class="form-grid">
+        <div class="form-group full-width">
+          <label><i class="fas fa-map-pin"></i> Pickup Location</label>
+          <input type="text" placeholder="e.g. 42 Wallaby Way, Sydney" />
+        </div>
+        <div class="form-group full-width">
+          <label><i class="fas fa-flag-checkered"></i> Destination</label>
+          <input type="text" placeholder="e.g. Sydney Airport" />
+        </div>
+        <div class="form-group">
+          <label><i class="far fa-calendar-alt"></i> Pickup Date</label>
+          <input type="date" />
+        </div>
+        <div class="form-group">
+          <label><i class="far fa-clock"></i> Pickup Time</label>
+          <input type="time" />
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-user-friends"></i> Passengers</label>
+          <select>
+            <option>1</option><option>2</option><option>3</option>
+            <option selected>4</option><option>5</option><option>6+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-car"></i> Car Type</label>
+          <select>
+            <option>Sedan</option><option>SUV</option><option>Hatchback</option>
+            <option>Luxury Car</option><option selected>Innova Crysta</option>
+          </select>
+        </div>
+        <div class="cta-btn-wrap">
+          <button type="submit" class="btn-gold"><i class="fas fa-check-circle"></i> Book Now</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET SECTION -->
+<section id="fleet" class="bg-black-light border-gold-subtle">
+  <div class="container">
+    <div class="creative-tag"><i class="fas fa-warehouse"></i> our fleet</div>
+    <h2 class="section-title">Choose Your <span>Ride</span></h2>
+    <div class="divider-gold"></div>
+    <div class="fleet-grid">
+      <div class="fleet-item glass-card"><i class="fas fa-car"></i><h4>Sedan</h4><p>Comfort 4 pax</p></div>
+      <div class="fleet-item glass-card"><i class="fas fa-caravan"></i><h4>SUV</h4><p>Space 6 pax</p></div>
+      <div class="fleet-item glass-card"><i class="fas fa-car-side"></i><h4>Hatchback</h4><p>Economy 4 pax</p></div>
+      <div class="fleet-item glass-card"><i class="fas fa-crown"></i><h4>Luxury Car</h4><p>Premium class</p></div>
+      <div class="fleet-item glass-card"><i class="fas fa-truck"></i><h4>Innova Crysta</h4><p>Family 7 pax</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="border-gold-subtle" style="background: #0a0a0a;">
+  <div class="container">
+    <div class="creative-tag"><i class="fas fa-medal"></i> why us</div>
+    <h2 class="section-title">Premium <span>Experience</span></h2>
+    <div class="divider-gold"></div>
+    <div class="why-grid">
+      <div class="why-card glass-card"><i class="fas fa-user-tie"></i><h4>Professional Drivers</h4><p>Licensed, courteous &amp; uniformed</p></div>
+      <div class="why-card glass-card"><i class="fas fa-satellite-dish"></i><h4>GPS Tracking</h4><p>Real-time route monitoring</p></div>
+      <div class="why-card glass-card"><i class="fas fa-shield-alt"></i><h4>Safe Ride</h4><p>24/7 support &amp; sanitized</p></div>
+      <div class="why-card glass-card"><i class="fas fa-tags"></i><h4>Affordable Pricing</h4><p>No hidden fees, fair rates</p></div>
+    </div>
+    <!-- creative extra: pricing hint -->
+    <div style="margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; background: rgba(245,184,27,0.03); border-radius: 4rem; padding: 1rem 2rem; backdrop-filter: blur(4px); border: 1px solid rgba(245,184,27,0.06);">
+      <span style="display: flex; align-items: center; gap: 0.6rem;"><i class="fas fa-check-circle text-gold"></i> Sedan from $25</span>
+      <span style="display: flex; align-items: center; gap: 0.6rem;"><i class="fas fa-check-circle text-gold"></i> SUV from $40</span>
+      <span style="display: flex; align-items: center; gap: 0.6rem;"><i class="fas fa-check-circle text-gold"></i> Luxury from $65</span>
+      <span style="display: flex; align-items: center; gap: 0.6rem;"><i class="fas fa-check-circle text-gold"></i> Innova Crysta $55</span>
+    </div>
+  </div>
+</section>
+
+<!-- footer / subtle -->
+<footer style="padding: 2rem 0; border-top: 1px solid rgba(255,215,0,0.05); background: #050505; text-align: center; font-size: 0.9rem; opacity: 0.6;">
+  <div class="container">
+    <i class="fas fa-taxi" style="color: #f5b81b; margin-right: 8px;"></i> Luxury Taxi · book your ride in seconds
+  </div>
+</footer>
+</body>
+</html>
